@@ -31,6 +31,7 @@ export interface QueryResult {
 
 export interface QueryHistoryEntry {
   id: string;
+  datasetId: string;
   sql: string;
   result: QueryResult | null;
   error: string | null;

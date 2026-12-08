@@ -39,9 +39,9 @@ export default function ResultTabs({ result, error, running }: ResultTabsProps) 
             </Suspense>
           </div>
 
-          <div className="flex items-center px-3 py-1.5 border-b border-white/[0.08] flex-shrink-0">
-            <span className="text-[10px] text-dimmed uppercase tracking-wider font-medium">Results</span>
-            <span className="text-[10px] text-dimmed ml-auto">
+          <div className="flex items-center px-3 pr-8 py-1.5 border-b border-white/[0.08] flex-shrink-0">
+            <span className="text-[10px] text-dimmed uppercase tracking-wider font-medium flex-shrink-0">Results</span>
+            <span className="text-[10px] text-dimmed ml-auto whitespace-nowrap flex-shrink-0">
               {result.rowCount} rows · {result.executionMs}ms
             </span>
           </div>

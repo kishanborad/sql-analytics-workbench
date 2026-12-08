@@ -14,7 +14,7 @@ export default function QueryHistory({ entries, onSelect, onClear }: QueryHistor
     <>
       <button
         onClick={() => setOpen(!open)}
-        className="fixed top-1/2 right-0 z-30 -translate-y-1/2 px-1.5 py-3 rounded-l-md glass-surface text-[10px] text-dimmed hover:text-surface transition-colors cursor-pointer border-r-0"
+        className="fixed top-1/2 right-2 z-30 -translate-y-1/2 px-1.5 py-3 rounded-l-md glass-surface text-[10px] text-dimmed hover:text-surface transition-colors cursor-pointer border-r-0"
         style={{ writingMode: 'vertical-rl' }}
       >
         {'\u25C0'} History {entries.length > 0 && `(${entries.length})`}
