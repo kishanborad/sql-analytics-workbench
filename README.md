@@ -62,10 +62,6 @@ bash scripts/test.sh   # Run all tests (Python + frontend)
 bash scripts/deploy.sh # Deploy to GitHub Pages
 ```
 
-## AI tools
-
-Built with [Claude Code](https://claude.ai/code) as the AI copilot for code generation, agent-driven development, and automated testing workflows.
-
 ## Author
 
 Kishan Borad
