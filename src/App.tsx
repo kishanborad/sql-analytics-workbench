@@ -60,6 +60,9 @@ export default function App() {
     setError(null);
     setRunning(true);
     setCurrentSql(sqlText);
+    const now = Date.now();
+    const isDuplicate =
+      history.length > 0 && history[0].sql === sqlText && now - history[0].timestamp < 2000;
     try {
       const db = await ensureDb();
       if (!dbReady) {
@@ -73,12 +76,13 @@ export default function App() {
 
       const entry: QueryHistoryEntry = {
         id: `q-${Date.now()}`,
+        datasetId: dataset.id,
         sql: sqlText,
         result,
         error: null,
         timestamp: Date.now(),
       };
-      setHistory((prev) => [entry, ...prev]);
+      if (!isDuplicate) setHistory((prev) => [entry, ...prev]);
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Query failed';
       setError(message);
@@ -86,18 +90,22 @@ export default function App() {
 
       const entry: QueryHistoryEntry = {
         id: `q-${Date.now()}`,
+        datasetId: dataset.id,
         sql: sqlText,
         result: null,
         error: message,
         timestamp: Date.now(),
       };
-      setHistory((prev) => [entry, ...prev]);
+      if (!isDuplicate) setHistory((prev) => [entry, ...prev]);
     } finally {
       setRunning(false);
     }
-  }, [ensureDb, dbReady, dataset]);
+  }, [ensureDb, dbReady, dataset, history]);
 
-  const handleHistorySelect = useCallback((entry: QueryHistoryEntry) => {
+  const handleHistorySelect = useCallback(async (entry: QueryHistoryEntry) => {
+    if (entry.datasetId && entry.datasetId !== datasetId) {
+      await handleDatasetChange(entry.datasetId);
+    }
     setCurrentSql(entry.sql);
     if (entry.result) {
       setCurrentResult(entry.result);
@@ -107,7 +115,7 @@ export default function App() {
       setError(entry.error);
       setCurrentResult(null);
     }
-  }, []);
+  }, [datasetId, handleDatasetChange]);
 
   const handleClearHistory = useCallback(() => {
     setHistory([]);
