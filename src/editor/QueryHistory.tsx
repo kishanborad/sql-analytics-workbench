@@ -56,7 +56,7 @@ export default function QueryHistory({ entries, onSelect, onClear }: QueryHistor
                 >
                   <div className="flex items-center justify-between mb-0.5">
                     <span className="text-[10px] text-dimmed">
-                      {new Date(entry.timestamp).toLocaleTimeString()}
+                      {new Date(entry.timestamp).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}
                     </span>
                     {entry.error ? (
                       <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-red-500/10 text-red-400">{'\u2717'} error</span>
